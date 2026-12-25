@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Goofball ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 20%, #514568 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #493c61 0%, transparent 35%),
+    linear-gradient(145deg, #101225, #211e38, #302641);
+  color: #fcecff;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 25px 0;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: #f5dafa;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.container {
+  width: 90%;
+  max-width: 410px;
+  text-align: center;
+  padding: 35px 23px;
+  border: 1px solid #d9bde344;
+  border-radius: 28px;
+  background: #ffffff0c;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 50px #c99be51c;
+  position: relative;
+  z-index: 1;
+}
+
+.moon {
+  font-size: 48px;
+  color: #f4d9fa;
+  margin-bottom: 10px;
+  text-shadow: 0 0 25px #eac9ff;
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #d6b6e9;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: normal;
+  color: #f7dff4;
+  margin: 17px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #d3c6df;
+  line-height: 1.9;
+}
+
+.heart {
+  font-size: 23px;
+  margin: 18px 0;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+button {
+  border: 1px solid #f4d9f4;
+  background: linear-gradient(135deg, #f1d6f2, #d7c2f2);
+  color: #352747;
+  padding: 14px 23px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px #d9b6f233;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px #d9b6f255;
+}
+
+#reason {
+  display: none;
+  margin-top: 25px;
+  padding: 25px 16px;
+  border-radius: 20px;
+  border: 1px solid #e8c9ed55;
+  background: #d9c0ed12;
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.number {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d9b8ec;
+  margin-bottom: 17px;
+}
+
+#message {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #f9e5f7;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress {
+  height: 4px;
+  background: #ffffff20;
+  border-radius: 20px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #e9c9f1;
+  transition: .4s;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #b9a9ca;
+  letter-spacing: 1px;
+}
+
+#final {
+  display: none;
+  margin-top: 22px;
+  animation: appear .8s ease;
+}
+
+#final h2 {
+  font-size: 25px;
+  color: #f4d9fa;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+#final p {
+  font-size: 14px;
+  color: #d8c6e8;
+  line-height: 1.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <div class="moon">☾</div>
+
+  <div class="small">a little universe for</div>
+
+  <h1>100 little reasons<br>why I love you ♡</h1>
+
+  <p class="subtitle">
+    For my favourite human,<br>
+    my biggest smile and my goofball,<br>
+    Abhay.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <p class="subtitle">
+    Somewhere between all the stars,<br>
+    there's a little space made just for you.
+  </p>
+
+  <button id="start" onclick="showReason()">
+    Discover a little reason ✧
+  </button>
+
+  <div id="reason">
+    <div class="number" id="number"></div>
+
+    <div id="message"></div>
+
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
+
+    <button onclick="showReason()" id="next">
+      Another little reason ♡
+    </button>
+  </div>
+
+  <div id="final">
+    <div class="moon">💗</div>
+    <h2>And if I had to choose again...</h2>
+    <p>
+      I'd still choose you.<br>
+      In every lifetime, every universe<br>
+      and every little version of forever.<br><br>
+      Thank you for being you,<br>
+      my favourite goofball, Abhay. ♡
+    </p>
+    <div class="heart">✧ ☾ ♡ ☽ ✧</div>
+    <button onclick="restart()">Read all over again ♡</button>
+  </div>
+
+  <div class="footer">
+    made with ♡, just for you
+  </div>
+
+</div>
+
+<script>
+
+const reasons = [
+"You make even my most ordinary days feel special.",
+"I love your silly little jokes.",
+"You make me smile without even trying.",
+"I love how genuinely you care.",
+"You are my favourite goofball.",
+"Talking to you is one of my favourite things.",
+"I love the way you look at me.",
+"You make little moments feel magical.",
+"I love how comfortable I feel around you.",
+"Simply because you're YOU. ♡",
+
+"Your smile is one of my favourite sights.",
+"I love listening to you talk about random things.",
+"You make my heart feel so happy.",
+"I love your adorable little habits.",
+"You make distance feel a little less difficult.",
+"I love how you make me laugh.",
+"You always manage to make my day better.",
+"I love your thoughtful little gestures.",
+"You make me feel appreciated.",
+"Because you're my favourite person to annoy. hehe.",
+
+"I love how you remember the little things.",
+"Your happiness makes me happy.",
+"I love your goofy side.",
+"You make conversations feel effortless.",
+"I love how sweet you can be.",
+"You make me feel lucky.",
+"I love every little moment spent with you.",
+"Your voice is one of my favourite sounds.",
+"You make my world feel softer.",
+"I love being your girl. ♡",
+
+"You make me excited about tomorrow.",
+"I love how respectfully you treat me.",
+"You have the cutest way of making me smile.",
+"I love your random messages.",
+"You make even silence feel comfortable.",
+"I love how you listen to me.",
+"You're someone I can be completely myself with.",
+"I love your caring nature.",
+"You make my heart do little happy dances.",
+"Because no one is quite like you.",
+
+"I love the way you make me feel special.",
+"You are my favourite notification.",
+"I love our silly conversations.",
+"You make boring days interesting.",
+"I love how you never stop being yourself.",
+"You have such a special place in my heart.",
+"I love your little expressions.",
+"You make me believe in beautiful things.",
+"I love sharing my random thoughts with you.",
+"You're my favourite kind of distraction.",
+
+"I love how you make me feel understood.",
+"You make me look forward to every conversation.",
+"I love your sweet side.",
+"You are adorable even when you don't realise it.",
+"I love how you make ordinary moments memorable.",
+"You bring so much happiness into my life.",
+"I love being able to share my day with you.",
+"You make me feel cared for.",
+"I love every version of you.",
+"Because you're my favourite hello.",
+
+"I love the way your eyes light up.",
+"You make my heart feel at home.",
+"I love your enthusiasm about things you enjoy.",
+"You're the cutest reason behind my random smiles.",
+"I love how we can be silly together.",
+"You make me feel like I matter.",
+"I love the little memories we're creating.",
+"You make everything feel a little more magical.",
+"I love how you brighten my mood.",
+"Because you're my favourite human.",
+
+"I love your patience with me.",
+"You make me feel special in the simplest ways.",
+"I love how you can turn my mood around.",
+"You're the person I want to tell everything to.",
+"I love your random acts of sweetness.",
+"You make my days feel brighter.",
+"I love how much I can learn about you.",
+"You're my favourite plot twist.",
+"I love how we have our own little world.",
+"Because choosing you feels so natural.",
+
+"I love the way you say my name.",
+"You make me feel so incredibly lucky.",
+"I love our little inside jokes.",
+"You make my heart feel full.",
+"I love how you care about the things I say.",
+"You are my favourite person to make memories with.",
+"I love the happiness you bring into my life.",
+"You're special in ways words can't explain.",
+"I love having you in my life.",
+"Because every day gives me another reason to adore you.",
+
+"I love the person you are.",
+"I love the person you're becoming.",
+"I want to celebrate your little victories.",
+"I want to support all your big dreams.",
+"I love making you feel appreciated.",
+"I love that I get to call you mine.",
+"I hope we make a thousand more memories.",
+"I hope I get to see you smile countless times.",
+"Even on ordinary days, I'd still choose you.",
+"And the biggest reason of all: you're my Abhay. ♡"
+];
+
+let count = 0;
+
+function showReason() {
+
+  if (count === 0) {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("reason").style.display = "block";
+  }
+
+  if (count < reasons.length) {
+
+    document.getElementById("number").innerText =
+      "REASON " + (count + 1) + " OF 100";
+
+    document.getElementById("message").innerText =
+      reasons[count];
+
+    document.getElementById("bar").style.width =
+      ((count + 1) / 100 * 100) + "%";
+
+    count++;
+
+    if (count === 100) {
+      document.getElementById("next").innerText =
+        "One last little surprise ♡";
+    }
+
+  } else {
+
+    document.getElementById("reason").style.display = "none";
+    document.getElementById("final").style.display = "block";
+
+  }
+
+}
+
+function restart() {
+  count = 0;
+
+  document.getElementById("final").style.display = "none";
+  document.getElementById("reason").style.display = "none";
+  document.getElementById("start").style.display = "inline-block";
+  document.getElementById("bar").style.width = "0%";
+  document.getElementById("next").innerText =
+    "Another little reason ♡";
+}
+
+// Twinkling stars
+for (let i = 0; i < 45; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "star";
+  star.innerText = "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize =
+    (Math.random() * 10 + 6) + "px";
+
+  star.style.animationDelay =
+    Math.random() * 3 + "s";
+
+  document.getElementById("stars").appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
